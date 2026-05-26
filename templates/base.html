@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>抖音短视频</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="spa-shell">
+    <main id="spa-main">{% block content %}{% endblock %}</main>
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-page="home"><span class="nav-icon">🏠</span><span>首页</span></button>
+      <button class="nav-btn" data-page="friends"><span class="nav-icon">👥</span><span>朋友</span></button>
+      <button class="nav-btn nav-btn-plus" data-page="upload"><span>+</span></button>
+      <button class="nav-btn" data-page="messages"><span class="nav-icon">💬</span><span>消息</span></button>
+      <button class="nav-btn" data-page="profile"><span class="nav-icon">👤</span><span>我</span></button>
+    </nav>
+  </div>
+  {% block scripts %}{% endblock %}
+  <script src="/static/app.js"></script>
+</body>
+</html>
