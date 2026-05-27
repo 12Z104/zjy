@@ -133,7 +133,7 @@ function doSearch(q) {
       items.map(function(v) {
         return '<div class="search-result-card" data-id="' + v.id + '">' +
           '<img src="' + esc(v.cover_path || FALLBACK_COVER) + '" alt="" onerror="this.src=\'' + FALLBACK_COVER + '\'">' +
-          '<div class="card-info"><div class="card-title">' + esc(v.title) + '</div><div class="card-views">❤ ' + (v.likes_count||0) + '</div></div>' +
+          '<div class="card-info"><div class="card-title">' + esc(v.title) + '</div><div class="card-views">♥ ' + (v.likes_count||0) + '</div></div>' +
         '</div>';
       }).join('') +
       '</div>';
@@ -169,20 +169,24 @@ function feedVideoHTML(v, i) {
   var avatarFallback = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="#444"/><text x="50" y="65" fill="#aaa" font-size="40" text-anchor="middle">' + esc((v.user && v.user.username || 'U')[0]) + '</text></svg>');
   return '<section class="feed-video-section" data-idx="' + i + '" data-id="' + v.id + '" data-uid="' + (v.user && v.user.id || 0) + '">' +
     '<video class="feed-video" src="' + esc(v.storage_path) + '" poster="' + esc(v.cover_path || FALLBACK_COVER) + '" preload="metadata" playsinline webkit-playsinline loop muted></video>' +
-    '<button class="feed-sound-toggle" data-idx="' + i + '">🔇</button>' +
+    '<button class="feed-sound-toggle" data-idx="' + i + '">' +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>' +
+      '</svg>' +
+    '</button>' +
     '<div class="feed-info">' +
       '<div class="feed-username">@' + esc(v.user && v.user.username || '用户') + '</div>' +
       '<div class="feed-title">' + esc(v.title || '') + '</div>' +
-      '<div class="feed-music"><span class="feed-music-icon">🎵</span><span class="feed-music-text">@' + esc(v.user && v.user.username || '') + ' · 原创</span></div>' +
+      '<div class="feed-music"><span class="feed-music-icon">♪</span><span class="feed-music-text">@' + esc(v.user && v.user.username || '') + ' · 原创</span></div>' +
     '</div>' +
     '<div class="feed-actions">' +
       '<div class="feed-avatar-wrap" data-action="user" data-uid="' + (v.user && v.user.id || 0) + '">' +
         '<div class="feed-avatar-ring"><img src="' + esc(avatarUrl) + '" alt="" onerror="this.src=\'' + avatarFallback + '\'"></div>' +
         '<div class="feed-follow-badge">+</div>' +
       '</div>' +
-      '<button class="feed-action-item like-btn' + (v.liked_by_me ? ' liked' : '') + '" data-action="like" data-id="' + v.id + '"><span class="feed-action-icon">❤</span><span class="feed-action-count">' + (v.likes_count||0) + '</span></button>' +
-      '<button class="feed-action-item collect-btn' + (v.collected_by_me ? ' collected' : '') + '" data-action="collect" data-id="' + v.id + '"><span class="feed-action-icon">⭐</span><span class="feed-action-count">' + (v.collects_count||0) + '</span></button>' +
-      '<button class="feed-action-item" data-action="comment" data-id="' + v.id + '"><span class="feed-action-icon">💬</span><span class="feed-action-count">评论</span></button>' +
+      '<button class="feed-action-item like-btn' + (v.liked_by_me ? ' liked' : '') + '" data-action="like" data-id="' + v.id + '"><span class="feed-action-icon">♥</span><span class="feed-action-count">' + (v.likes_count||0) + '</span></button>' +
+      '<button class="feed-action-item collect-btn' + (v.collected_by_me ? ' collected' : '') + '" data-action="collect" data-id="' + v.id + '"><span class="feed-action-icon">★</span><span class="feed-action-count">' + (v.collects_count||0) + '</span></button>' +
+      '<button class="feed-action-item" data-action="comment" data-id="' + v.id + '"><span class="feed-action-icon">◎</span><span class="feed-action-count">评论</span></button>' +
       '<button class="feed-action-item" data-action="share" data-id="' + v.id + '"><span class="feed-action-icon">↗</span><span class="feed-action-count">分享</span></button>' +
     '</div>' +
     '<div class="speed-menu" id="speed-menu-' + i + '">' +
@@ -205,7 +209,9 @@ function setupFeedSection(section, idx) {
       e.stopPropagation();
       isMuted = !isMuted;
       video.muted = isMuted;
-      soundBtn.textContent = isMuted ? '🔇' : '🔊';
+      soundBtn.innerHTML = isMuted
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>';
       if (!isMuted) {
         video.play().catch(function() {});
       }
@@ -285,14 +291,24 @@ function handleDoubleTapLike(section, e) {
   var videoId = Number(section.dataset.id);
   var idx = Number(section.dataset.idx);
 
-  // Heart animation
-  var heart = document.createElement('div');
-  heart.className = 'heart-burst';
-  heart.textContent = '❤️';
-  heart.style.left = (e.clientX || e.touches[0].clientX) + 'px';
-  heart.style.top = (e.clientY || e.touches[0].clientY) + 'px';
-  document.body.appendChild(heart);
-  setTimeout(function() { heart.remove(); }, 1000);
+  // Heart burst animation
+  var cx = (e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX);
+  var cy = (e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY);
+
+  for (var i = 0; i < 3; i++) {
+    (function(delay, offsetX, offsetY, size) {
+      setTimeout(function() {
+        var heart = document.createElement('div');
+        heart.className = 'heart-burst';
+        heart.textContent = '♥';
+        heart.style.left = (cx + offsetX) + 'px';
+        heart.style.top = (cy + offsetY) + 'px';
+        heart.style.fontSize = size + 'rem';
+        document.body.appendChild(heart);
+        setTimeout(function() { heart.remove(); }, 1000);
+      }, delay);
+    })(i * 40, (Math.random() - 0.5) * 40, (Math.random() - 0.5) * 40, 3.5 + Math.random() * 2);
+  }
 
   // API call
   api('/api/videos/' + videoId + '/like', { method: 'POST' }).then(function(r) {
@@ -543,7 +559,7 @@ function loadProfileTab(tab) {
     grid.innerHTML = d.items.map(function(v) {
       return '<div class="profile-video-card" data-id="' + v.id + '">' +
         '<img src="' + esc(v.cover_path || FALLBACK_COVER) + '" alt="" onerror="this.src=\'' + FALLBACK_COVER + '\'">' +
-        '<span class="play-icon">▶ ' + (v.likes_count||0) + '</span>' +
+        '<span class="play-icon">▷ ' + (v.likes_count||0) + '</span>' +
       '</div>';
     }).join('');
     grid.querySelectorAll('.profile-video-card').forEach(function(c) {
@@ -685,10 +701,10 @@ function renderMessages(main) {
   api('/api/messages').then(function(d) {
     var list = document.getElementById('notif-list');
     if (!d.items || d.items.length === 0) { list.innerHTML = '<div class="empty-state">暂无消息</div>'; return; }
-    var icons = { like:'❤', comment:'💬', follow:'👤', forward:'↗' };
+    var icons = { like:'♥', comment:'◈', follow:'◎', forward:'↗' };
     list.innerHTML = d.items.map(function(n) {
       return '<div class="notification-item' + (n.is_read ? '' : ' unread') + '">' +
-        '<div class="notif-icon ' + n.type + '">' + (icons[n.type]||'📢') + '</div>' +
+        '<div class="notif-icon ' + n.type + '">' + (icons[n.type]||'◆') + '</div>' +
         '<div class="notif-body"><p><strong>' + esc(n.sender_username) + '</strong> ' + esc(n.message) + '</p>' +
         (n.video_title ? '<div class="notif-video">视频：' + esc(n.video_title) + '</div>' : '') +
         '<small>' + esc(n.created_at) + '</small></div></div>';
@@ -709,8 +725,8 @@ function renderDetail(main, videoId) {
         '<p class="detail-author" id="d-author"></p>' +
         '<div class="detail-stats"><span id="d-likes"></span><span id="d-collects"></span><span id="d-forwards"></span></div>' +
         '<div class="detail-actions-row">' +
-          '<button class="detail-btn" id="d-like">❤ 点赞</button>' +
-          '<button class="detail-btn" id="d-collect">⭐ 收藏</button>' +
+          '<button class="detail-btn" id="d-like">♥ 点赞</button>' +
+          '<button class="detail-btn" id="d-collect">★ 收藏</button>' +
           '<button class="detail-btn" id="d-share">↗ 分享</button>' +
         '</div>' +
         '<div class="detail-comments"><h3>评论</h3>' +
@@ -728,8 +744,8 @@ function renderDetail(main, videoId) {
     videoEl.poster = v.cover_path || FALLBACK_COVER;
     document.getElementById('d-title').textContent = v.title;
     document.getElementById('d-author').textContent = '@' + (v.user && v.user.username) + ' · ' + v.created_at;
-    document.getElementById('d-likes').textContent = '❤ ' + (v.likes_count||0);
-    document.getElementById('d-collects').textContent = '⭐ ' + (v.collects_count||0);
+    document.getElementById('d-likes').textContent = '♥ ' + (v.likes_count||0);
+    document.getElementById('d-collects').textContent = '★ ' + (v.collects_count||0);
     document.getElementById('d-forwards').textContent = '↗ ' + (v.forwards_count||0);
     if (v.liked_by_me) document.getElementById('d-like').classList.add('active');
     if (v.collected_by_me) document.getElementById('d-collect').classList.add('active');
@@ -739,7 +755,7 @@ function renderDetail(main, videoId) {
       api('/api/videos/' + videoId + '/like', { method: 'POST' }).then(function(rr) {
         v.liked_by_me = rr.liked; v.likes_count = Math.max(0, (v.likes_count||0) + (rr.liked?1:-1));
         document.getElementById('d-like').classList.toggle('active', rr.liked);
-        document.getElementById('d-likes').textContent = '❤ ' + v.likes_count;
+        document.getElementById('d-likes').textContent = '♥ ' + v.likes_count;
       });
     };
     document.getElementById('d-collect').onclick = function() {
@@ -747,7 +763,7 @@ function renderDetail(main, videoId) {
       api('/api/videos/' + videoId + '/collect', { method: 'POST' }).then(function(rr) {
         v.collected_by_me = rr.collected; v.collects_count = Math.max(0, (v.collects_count||0) + (rr.collected?1:-1));
         document.getElementById('d-collect').classList.toggle('active', rr.collected);
-        document.getElementById('d-collects').textContent = '⭐ ' + v.collects_count;
+        document.getElementById('d-collects').textContent = '★ ' + v.collects_count;
       });
     };
     document.getElementById('d-share').onclick = function() {

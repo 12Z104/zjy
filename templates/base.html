@@ -3,18 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>抖音短视频</title>
+  <title>{% block title %}短视频平台{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
   <div class="spa-shell">
     <main id="spa-main">{% block content %}{% endblock %}</main>
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-page="home"><span class="nav-icon">🏠</span><span>首页</span></button>
-      <button class="nav-btn" data-page="friends"><span class="nav-icon">👥</span><span>朋友</span></button>
-      <button class="nav-btn nav-btn-plus" data-page="upload"><span>+</span></button>
-      <button class="nav-btn" data-page="messages"><span class="nav-icon">💬</span><span>消息</span></button>
-      <button class="nav-btn" data-page="profile"><span class="nav-icon">👤</span><span>我</span></button>
+      <button class="nav-btn active" data-page="home">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        <span>首页</span>
+      </button>
+      <button class="nav-btn" data-page="friends">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </span>
+        <span>朋友</span>
+      </button>
+      <button class="nav-btn nav-btn-plus" data-page="upload">
+        <span>+</span>
+      </button>
+      <button class="nav-btn" data-page="messages">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </span>
+        <span>消息</span>
+      </button>
+      <button class="nav-btn" data-page="profile">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4-4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <span>我</span>
+      </button>
     </nav>
   </div>
   {% block scripts %}{% endblock %}
